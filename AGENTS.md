@@ -24,6 +24,7 @@
 - No Copilot instructions were found in `.github/copilot-instructions.md`.
 
 ## Build / Lint / Test Commands
+- Enable package manager shim if needed: `corepack enable`
 - Install dependencies: `pnpm install`
 - Run extension dev server: `pnpm dev:extension`
 - Run localhost server dev mode: `pnpm dev:server`
