@@ -1,21 +1,7 @@
-import Fastify from 'fastify';
-
-const server = Fastify({
-  logger: true,
-});
-
-server.get('/health', async () => {
-  return {
-    status: 'ok',
-    serverVersion: '0.1.0',
-    dependencies: {
-      latexdiff: false,
-      latexPdfToolchain: false,
-    },
-  };
-});
+import { createServer } from './app';
 
 const port = Number(process.env.PORT ?? 43110);
+const server = createServer();
 
 server
   .listen({

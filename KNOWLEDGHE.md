@@ -30,6 +30,13 @@
 - The repository now has an initial TypeScript monorepo skeleton.
 - Root workspace files now include `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json`, and `biome.json`.
 - Application packages now exist for the browser extension, localhost server, and shared types.
+- The localhost server now exposes working `GET /health`, `POST /jobs`, and `GET /jobs/:jobId` endpoints backed by an in-memory job store.
+- Shared API types for health, jobs, and structured errors now live in `packages/shared/src/index.ts`.
+- The localhost server now exposes placeholder `GET /jobs/:jobId/pdf` and `GET /jobs/:jobId/mapping` endpoints that currently return structured `ARTIFACT_NOT_READY` responses.
+- Shared mapping response types now live in `packages/shared/src/index.ts`.
+- The extension now mounts a temporary localhost connection panel on GitHub PR pages.
+- The extension now routes localhost communication through the background worker rather than calling localhost directly from the content script.
+- The content script currently uses the background runtime bridge for `GET /health` and `POST /jobs`.
 
 ## Working Notes
 - Promote confirmed behavior into `SPEC.md`.

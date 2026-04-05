@@ -4,21 +4,21 @@
 - [x] Define the localhost API contract for job creation, polling, and artifact retrieval.
 - [x] Choose the initial implementation stack for the browser extension and localhost server.
 - [x] Create the initial repository structure for the extension, localhost server, and shared types.
-- [ ] Define the browser extension runtime architecture for content script, background worker, and PDF view coordination.
+- [x] Define the browser extension runtime architecture for content script, background worker, and PDF view coordination.
 - [ ] Define the localhost server execution flow from PR context to `latexdiff` PDF generation.
 - [ ] Define the user flow for selecting and storing a local repository clone.
-- [ ] Specify the shared type contracts for jobs, health checks, mapping payloads, and error responses.
+- [x] Specify the shared type contracts for jobs, health checks, mapping payloads, and error responses.
 - [ ] Specify the diff indexer for file containers, hunk blocks, collapsed controls, and reindex timing.
 - [ ] Specify the diff locator and navigator behavior for exact matches, approximate matches, and deleted-content fallback.
 - [ ] Specify the diff-hunk-based mapping generation pipeline and mapping metadata schema.
 
 ## Next
-- [ ] Add `POST /jobs` and `GET /jobs/:jobId` to the localhost server skeleton.
-- [ ] Expand the browser extension skeleton to detect supported GitHub PR pages and mount stateful UI.
-- [ ] Add a placeholder split-view UI that can mount on a GitHub PR page.
+- [ ] Return real PDF bytes from `GET /jobs/:jobId/pdf` once generation exists.
+- [ ] Return generated mapping payloads from `GET /jobs/:jobId/mapping` once generation exists.
+- [ ] Move job polling and artifact retrieval behind the background runtime bridge.
+- [ ] Replace the localhost connection panel with a real split-view PR/PDF workspace.
 - [ ] Add a placeholder PDF viewer integration with double-click event capture.
 - [ ] Add a first-pass diff DOM indexer that builds a `filePath -> container` map.
-- [ ] Add shared type definitions for job status, mapping payloads, and structured errors.
 - [ ] Add build, lint, format, typecheck, and test tooling.
 - [ ] Add a documented single-test command once a test runner exists.
 - [ ] Define failure states and user-visible error handling for local generation.
@@ -54,6 +54,14 @@
 - [x] Specify the initial localhost API endpoints, payload shapes, and error contract in `SPEC.md`.
 - [x] Choose an initial implementation stack: `pnpm` workspace, TypeScript, WXT, React, Fastify, Biome, and Vitest.
 - [x] Add an initial monorepo skeleton for the extension, localhost server, and shared package.
+- [x] Add minimal localhost job endpoints for `GET /health`, `POST /jobs`, and `GET /jobs/:jobId`.
+- [x] Add shared API types for health, jobs, and structured errors.
+- [x] Add localhost server tests for health checks, job creation, and missing-job errors.
+- [x] Add placeholder localhost artifact endpoints for `GET /jobs/:jobId/pdf` and `GET /jobs/:jobId/mapping`.
+- [x] Add localhost server tests for not-ready PDF and mapping artifact responses.
+- [x] Add a minimal content-script UI that checks localhost health and creates placeholder jobs from a GitHub PR page.
+- [x] Add extension tests for GitHub PR URL parsing and bridge request handling.
+- [x] Route localhost health checks and job creation through the background worker runtime bridge.
 
 ## Maintenance Rules
 - Add concrete tasks here whenever a requirement becomes actionable.

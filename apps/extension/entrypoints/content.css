@@ -1,0 +1,8 @@
+#pr-latex-diff-viewer-root {
+  all: initial;
+}
+
+#pr-latex-diff-viewer-root,
+#pr-latex-diff-viewer-root * {
+  box-sizing: border-box;
+}
